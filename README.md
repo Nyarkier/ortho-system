@@ -88,60 +88,7 @@ Patient records support one optional photo for each of these categories: `Front`
    npm run build
    ```
 
-The backend is already configured to serve the generated frontend build from `ortho-app/dist` when that folder exists.
 
-## Deploying to an isolated PC
-
-### If the isolated PC has Wi-Fi and can access GitHub
-
-1. Clone or download the repository from GitHub.
-2. Install Python and Node.js on that PC.
-3. Follow the backend and frontend setup steps above.
-
-### If the isolated PC cannot access the internet
-
-1. On a connected PC, clone or copy the repo files.
-2. Build the frontend on the connected PC:
-   ```powershell
-   cd ortho-app
-   npm install
-   npm run build
-   ```
-3. Optionally package the backend into a standalone executable using PyInstaller:
-   ```powershell
-   cd ..\backend
-   .venv\Scripts\pyinstaller --onefile main.py
-   ```
-4. Copy the built `dist` frontend folder and the backend executable to the isolated PC.
-5. Run the executable on the isolated PC.
-
-### Recommended isolated deployment path
-
-- Build frontend once on a connected machine.
-- Package the backend into a single executable.
-- Transfer only the built assets to the offline machine.
-
-### Build a portable Windows package
-
-From the repository root, run one of these:
-
-```powershell
-./package.ps1
-```
-
-or
-
-```cmd
-package.cmd
-```
-
-That script will:
-
-- install frontend dependencies if needed
-- run `npm run build` in `ortho-app`
-- package `backend/main.py` into a single executable with PyInstaller
-- include the built frontend assets inside the executable
-- place the output in `dist/package/Appointment.exe`
 
 Copy `dist/package/Appointment.exe` to the isolated PC and run it directly.
 
